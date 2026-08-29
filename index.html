@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<!-- saved from url=(0038)http://127.0.0.1:5500/index.html#about -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mhaurine Oscillo | Student Portfolio</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #f8f1f7;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(180, 104, 171, 0.20), transparent 25%),
+                radial-gradient(circle at 90% 20%, rgba(102, 126, 234, 0.16), transparent 25%),
+                radial-gradient(circle at 50% 100%, rgba(214, 93, 145, 0.13), transparent 30%),
+                #100d16;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Decorative flowing background */
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.25;
+            z-index: -1;
+            animation: float 8s ease-in-out infinite alternate;
+        }
+
+        body::before {
+            width: 250px;
+            height: 250px;
+            background: #c85ba8;
+            top: 10%;
+            left: -100px;
+        }
+
+        body::after {
+            width: 300px;
+            height: 300px;
+            background: #6574d9;
+            right: -120px;
+            bottom: 10%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(0) translateX(0);
+            }
+            to {
+                transform: translateY(-30px) translateX(20px);
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(16, 13, 22, 0.72);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #f2a9d7;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #ddd4df;
+            font-size: 0.9rem;
+            transition: 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #f2a9d7;
+        }
+
+        /* Main */
+        main {
+            width: 100%;
+        }
+
+        section {
+            width: min(1100px, 90%);
+            margin: auto;
+            padding: 100px 0;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 130px;
+        }
+
+        .hero-content {
+            width: 65%;
+        }
+
+        .hello {
+            color: #e99acb;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 7vw, 5.8rem);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #eaa6d0;
+        }
+
+        .hero-description {
+            color: #c8bdc9;
+            max-width: 620px;
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: 1px solid rgba(238, 163, 211, 0.45);
+            background: rgba(224, 120, 181, 0.12);
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            background: #c75b9e;
+            box-shadow: 0 10px 30px rgba(199, 91, 158, 0.25);
+        }
+
+        .btn.primary {
+            background: linear-gradient(135deg, #c65a9d, #7956a8);
+            border: none;
+        }
+
+        /* Profile picture */
+        .profile-wrapper {
+            position: absolute;
+            right: 2%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 300px;
+            height: 360px;
+            padding: 8px;
+            border-radius: 48% 52% 55% 45% / 45% 42% 58% 55%;
+            background: linear-gradient(145deg, #eaa4cf, #7560ba);
+            box-shadow:
+                0 0 50px rgba(218, 114, 178, 0.25),
+                inset 0 0 20px rgba(255,255,255,0.1);
+            animation: morph 7s ease-in-out infinite;
+        }
+
+        .profile-wrapper::before {
+            content: "✦";
+            position: absolute;
+            top: -25px;
+            right: -15px;
+            color: #f3acd5;
+            font-size: 2rem;
+        }
+
+        .profile-wrapper::after {
+            content: "♡";
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            color: #c98ddd;
+            font-size: 2.3rem;
+        }
+
+        .profile-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: inherit;
+            display: block;
+            border: 4px solid #17131d;
+        }
+
+        @keyframes morph {
+            0%, 100% {
+                border-radius: 48% 52% 55% 45% / 45% 42% 58% 55%;
+                transform: translateY(-50%) rotate(1deg);
+            }
+            50% {
+                border-radius: 55% 45% 45% 55% / 55% 58% 42% 45%;
+                transform: translateY(-50%) rotate(-2deg);
+            }
+        }
+
+        /* Section headings */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title small {
+            color: #e79aca;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.7rem;
+            margin-top: 5px;
+        }
+
+        /* Cards */
+        .card {
+            background: rgba(255,255,255,0.045);
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 25px;
+            padding: 30px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.18);
+            transition: 0.35s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(231, 154, 202, 0.35);
+            box-shadow: 0 20px 50px rgba(190, 86, 154, 0.12);
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .about-card h3 {
+            color: #eca6d0;
+            margin-bottom: 12px;
+        }
+
+        .about-card p {
+            color: #c8bfca;
+        }
+
+        /* Skills */
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .skill {
+            text-align: center;
+        }
+
+        .skill-icon {
+            font-size: 2.3rem;
+            margin-bottom: 12px;
+        }
+
+        .skill h3 {
+            color: #f0c0dd;
+            margin-bottom: 8px;
+        }
+
+        .skill p {
+            color: #bcb2be;
+            font-size: 0.9rem;
+        }
+
+        /* Experience */
+        .timeline {
+            position: relative;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(#d76cae, #7259aa, transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 65px;
+            margin-bottom: 35px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 10px;
+            top: 8px;
+            width: 22px;
+            height: 22px;
+            background: #d46cab;
+            border: 5px solid #19141f;
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(212,108,171,0.6);
+        }
+
+        .timeline-item h3 {
+            color: #eca7d0;
+        }
+
+        .timeline-item span {
+            display: block;
+            color: #8f8291;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .timeline-item p {
+            color: #c2b8c5;
+        }
+
+        /* Contact */
+        .contact-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: rgba(255,255,255,0.035);
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: rgba(219, 106, 174, 0.13);
+            font-size: 1.2rem;
+        }
+
+        .contact-item strong {
+            display: block;
+            color: #f0c2df;
+            font-size: 0.9rem;
+        }
+
+        .contact-item p {
+            color: #bbb1be;
+            font-size: 0.9rem;
+            word-break: break-word;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            color: #8d8290;
+            font-size: 0.85rem;
+        }
+
+        footer span {
+            color: #e99bca;
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero {
+                text-align: center;
+                justify-content: center;
+            }
+
+            .hero-content {
+                width: 100%;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .profile-wrapper {
+                position: relative;
+                right: auto;
+                top: auto;
+                transform: none;
+                margin: 40px auto 0;
+                width: 220px;
+                height: 270px;
+            }
+
+            .hero {
+                flex-direction: column;
+            }
+
+            .about-grid,
+            .contact-box {
+                grid-template-columns: 1fr;
+            }
+
+            .skills {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            section {
+                padding: 75px 0;
+            }
+
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+
+            .card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Mhaurine ✦</div>
+
+        <ul>
+            <li><a href="http://127.0.0.1:5500/index.html#home">Home</a></li>
+            <li><a href="http://127.0.0.1:5500/index.html#about">About</a></li>
+            <li><a href="http://127.0.0.1:5500/index.html#leadership">Leadership</a></li>
+            <li><a href="http://127.0.0.1:5500/index.html#skills">Skills</a></li>
+            <li><a href="http://127.0.0.1:5500/index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <main>
+
+        <!-- HOME -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+                <div class="hello">Hello, I'm</div>
+
+                <h1>
+                    Mhaurine<br>
+                    <span>Oscillo</span>
+                </h1>
+
+                <p class="hero-description">
+                    A dedicated Senior High School student, young leader,
+                    and proud member of the Boy Scouts of the Philippines.
+                    I believe in leadership, responsibility, teamwork,
+                    effective communication, and serving my community.
+                </p>
+
+                <div class="buttons">
+                    <a href="https://canva.link/hfe4ih4n5mtogrk" class="btn primary">Resume</a>
+                    <a href="http://127.0.0.1:5500/index.html#contact" class="btn">Contact Me</a>
+                </div>
+            </div>
+
+            <!-- Replace profile.jpg with your own picture -->
+            <div class="profile-wrapper">
+                <img src="me.jpeg" alt="Portrait of Mhaurine Oscillo">
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section id="about">
+
+            <div class="section-title">
+                <small>Get to know me</small>
+                <h2>About Me</h2>
+            </div>
+
+            <div class="about-grid">
+
+                <div class="card about-card">
+                    <h3> Who I Am</h3>
+                    <p>
+                        My name is <strong>Mhaurine Oscillo</strong>. I am
+                        16 years old and a Senior High School student at
+                        Gonzaga National High School (GNHS) in Cagayan.
+                    </p>
+                </div>
+
+                <div class="card about-card">
+                    <h3> My Education</h3>
+                    <p>
+                        I am currently continuing my Senior High School
+                        education while developing my leadership,
+                        communication, teamwork, and organizational skills.
+                    </p>
+                </div>
+
+                <div class="card about-card">
+                    <h3> Scouting</h3>
+                    <p>
+                        I am a dedicated member of the
+                        <strong>Boy Scouts of the Philippines</strong>.
+                        Scouting has helped me develop discipline,
+                        responsibility, teamwork, leadership, and a strong
+                        sense of community service.
+                    </p>
+                </div>
+
+                <div class="card about-card">
+                    <h3> My Goal</h3>
+                    <p>
+                        I aim to become a responsible and confident young
+                        leader who can positively contribute to my school,
+                        community, and the people around me.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LEADERSHIP -->
+        <section id="leadership">
+
+            <div class="section-title">
+                <small>My experience</small>
+                <h2>Leadership &amp; Responsibility</h2>
+            </div>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+
+                    <div class="card">
+                        <h3>Classroom Public Information Officer</h3>
+                        <span>Gonzaga National High School</span>
+
+                        <p>
+                            Served as a classroom Public Information Officer,
+                            helping communicate important information,
+                            announcements, and activities to classmates.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+
+                    <div class="card">
+                        <h3>Classroom Auditor</h3>
+                        <span>Student Leadership Experience</span>
+
+                        <p>
+                            Demonstrated responsibility and organization
+                            through classroom duties as an Auditor,
+                            supporting proper coordination and accountability.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+
+                    <div class="card">
+                        <h3>Boy Scouts of the Philippines</h3>
+                        <span>Leadership &amp; Community Service</span>
+
+                        <p>
+                            Actively participates in scouting activities,
+                            developing leadership, discipline, teamwork,
+                            responsibility, and commitment to community
+                            service.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SKILLS -->
+        <section id="skills">
+
+            <div class="section-title">
+                <small>What I bring</small>
+                <h2>My Skills</h2>
+            </div>
+
+            <div class="skills">
+
+                <div class="card skill">
+                    <div class="skill-icon">remove icon
+                    </div>
+                    <h3>Leadership</h3>
+                    <p>
+                        Able to guide peers, take responsibility,
+                        and contribute positively to group activities.
+                    </p>
+                </div>
+
+                <div class="card skill">
+                    <div class="skill-icon"></div>
+                    <h3>Communication</h3>
+                    <p>
+                        Confident in sharing information and
+                        communicating clearly with classmates and peers.
+                    </p>
+                </div>
+
+                <div class="card skill">
+                    <div class="skill-icon"></div>
+                    <h3>Teamwork</h3>
+                    <p>
+                        Works cooperatively with others to achieve
+                        shared goals and complete activities.
+                    </p>
+                </div>
+
+                <div class="card skill">
+                    <div class="skill-icon"></div>
+                    <h3>Organization</h3>
+                    <p>
+                        Responsible and organized when handling
+                        classroom duties and school activities.
+                    </p>
+                </div>
+
+                <div class="card skill">
+                    <div class="skill-icon"></div>
+                    <h3>Responsibility</h3>
+                    <p>
+                        Values discipline, accountability, and
+                        completing assigned responsibilities.
+                    </p>
+                </div>
+
+                <div class="card skill">
+                    <div class="skill-icon"></div>
+                    <h3>Community Service</h3>
+                    <p>
+                        Passionate about helping others and
+                        contributing to the community.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT -->
+        <section id="contact">
+
+            <div class="section-title">
+                <small>Let's connect</small>
+                <h2>Contact Information</h2>
+            </div>
+
+            <div class="contact-box">
+
+                <div class="contact-item">
+                    <div class="contact-icon"></div>
+
+                    <div>
+                        <strong>Email</strong>
+                        <p>mhaureineoscillo387@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon"></div>
+
+                    <div>
+                        <strong>Contact Number</strong>
+                        <p>0966 872 6837</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon"></div>
+
+                    <div>
+                        <strong>Address</strong>
+                        <p>Zone 3, Sta. Clara, Gonzaga, Cagayan 3500</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon"></div>
+
+                    <div>
+                        <strong>School</strong>
+                        <p>Gonzaga National High School (GNHS)</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            Designed with ♡ for <span>Mhaurine Oscillo</span>
+            &nbsp;•&nbsp; Student Portfolio
+        </p>
+    </footer>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
